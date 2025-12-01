@@ -1,0 +1,106 @@
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+############################################################
+### 🎬 ENDPOINTS PRINCIPALES — CONTENIDO
+############################################################
+
+### 1️⃣ Obtener todos los contenidos
+GET {{baseUrl}}/contenido
+Content-Type: {{contentType}}
+
+### 2️⃣ Obtener un contenido por ID
+GET {{baseUrl}}/contenido/13
+Content-Type: {{contentType}}
+
+### 3️⃣ Filtrar contenidos por título
+GET {{baseUrl}}/contenido?titulo=Matrix
+Content-Type: {{contentType}}
+
+### 4️⃣ Filtrar contenidos por género
+GET {{baseUrl}}/contenido?genero=Acción
+Content-Type: {{contentType}}
+
+### 5️⃣ Filtrar contenidos por categoría
+GET {{baseUrl}}/contenido?categoria=Serie
+Content-Type: {{contentType}}
+
+
+############################################################
+### ➕ CRUD COMPLETO
+############################################################
+
+### 6️⃣ Crear un nuevo contenido (POST)
+POST {{baseUrl}}/contenido
+Content-Type: {{contentType}}
+
+{
+  "titulo": "Nueva Película de Ejemplo",
+  "categoria_id": 1,
+  "resumen": "Descripción de ejemplo para la nueva película.",
+  "temporadas": null,
+  "trailer": "https://youtube.com/ejemplo"
+}
+
+### 7️⃣ Actualizar completamente (PUT)
+PUT {{baseUrl}}/contenido/3
+Content-Type: {{contentType}}
+
+{
+  "titulo": "Título Actualizado",
+  "categoria_id": 1,
+  "resumen": "Resumen actualizado.",
+  "temporadas": null,
+  "trailer": "https://youtube.com/traileractualizado"
+}
+
+### 8️⃣ Actualizar parcialmente (PATCH)
+PATCH {{baseUrl}}/contenido/3
+Content-Type: {{contentType}}
+
+{
+  "resumen": "Resumen corregido",
+  "temporadas": 4
+}
+
+### 9️⃣ Eliminar un contenido (DELETE)
+DELETE {{baseUrl}}/contenido/3
+Content-Type: {{contentType}}
+
+
+############################################################
+### 📚 RUTAS AUXILIARES (solo si implementaste los endpoints)
+############################################################
+
+### 1️⃣0️⃣ Obtener todas las categorías
+GET {{baseUrl}}/categorias
+Content-Type: {{contentType}}
+
+### 1️⃣1️⃣ Obtener todos los géneros
+GET {{baseUrl}}/generos
+Content-Type: {{contentType}}
+
+### 1️⃣2️⃣ Obtener todos los actores
+GET {{baseUrl}}/actores
+Content-Type: {{contentType}}
+
+
+############################################################
+### 🚨 PRUEBAS DE ERRORES
+############################################################
+
+### 1️⃣3️⃣ Obtener un contenido inexistente (Error 404)
+GET {{baseUrl}}/contenido/999999
+Content-Type: {{contentType}}
+
+### 1️⃣4️⃣ Crear contenido sin campos obligatorios (Error 400)
+POST {{baseUrl}}/contenido
+Content-Type: {{contentType}}
+
+{
+  "titulo": ""
+}
+
+### 1️⃣5️⃣ Ruta no existente (Error 404)
+GET {{baseUrl}}/ruta-inexistente
+Content-Type: {{contentType}}
